@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#071b26" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%23071b26%22/%3E%3Ctext x=%2232%22 y=%2247%22 text-anchor=%22middle%22 font-size=%2246%22 fill=%22%23e9b955%22%3EW%3C/text%3E%3C/svg%3E" />
+  <title>Wonder One — Sea of Beginnings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world" aria-label="Wonder One game world"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Wonder One home"><span class="brand-mark">W</span><span>WONDER<span class="brand-gold"> ONE</span><small>SEA OF BEGINNINGS</small></span></a>
+      <div class="island-label"><span class="live-dot"></span><span>DAWN ISLAND</span><i>•</i><span id="weather">CLEAR SKIES</span></div>
+      <div class="top-right"><span class="day-chip">☼ &nbsp; DAY 01</span><button class="icon-btn" id="sound-btn" title="Toggle sound">♫</button><button class="icon-btn" id="help-btn" title="Controls">?</button></div>
+    </header>
+    <section class="player-card panel">
+      <div class="avatar">☠</div><div class="player-info"><div class="name-line"><b>CAPTAIN</b><span id="level-label">LVL 1</span></div><div class="xp-track"><span id="xp-fill"></span></div><small><span id="xp-label">0 / 100 XP</span><span class="xp-name">EXPERIENCE</span></small></div>
+      <div class="divider"></div><div class="stat-mini"><b id="bounty">0</b><small>BOUNTY</small></div>
+    </section>
+    <section class="vitals panel"><div class="vital-head"><span>❤️ &nbsp;VITALS</span><span id="hp-text">100 / 100</span></div><div class="vital-track"><span id="hp-fill"></span></div><div class="vital-head stamina-head"><span>⚡ &nbsp;STAMINA</span><span id="stamina-text">100 / 100</span></div><div class="vital-track stamina-track"><span id="stamina-fill"></span></div></section>
+    <section class="quest panel"><div class="section-eyebrow"><span class="quest-icon">✦</span> YOUR JOURNEY <span class="quest-line"></span></div><h2 id="quest-title">A PIRATE'S FIRST STEP</h2><p id="quest-desc">Defeat 3 wandering pirates and prove yourself worthy of the sea.</p><div class="quest-progress"><span id="quest-progress-fill"></span></div><div class="quest-foot"><span id="quest-progress-text">PIRATES DEFEATED</span><b id="quest-counter">0 / 3</b></div></section>
+    <section class="map-panel panel"><div class="map-title"><span>◉ &nbsp;CHART</span><span>DAWN ISLAND</span></div><canvas id="minimap" width="180" height="180"></canvas><div class="map-legend"><span><i class="legend-you"></i> YOU</span><span><i class="legend-enemy"></i> PIRATE</span></div></section>
+    <div class="interaction" id="interaction"><span class="keycap">E</span><span id="interaction-label">TALK</span></div>
+    <div class="toast" id="toast"><span>✦</span><div><b>QUEST UPDATED</b><small id="toast-message">A new adventure awaits.</small></div></div>
+    <div class="center-message" id="center-message"><span>✦</span><b>ISLAND DISCOVERED</b><small>DAWN ISLAND</small></div>
+    <section class="bottom-hud">
+      <div class="combat-tip"><span class="tip-dot"></span><span id="combat-hint">THE WORLD IS YOURS TO CLAIM</span></div>
+      <div class="hotbar">
+        <button class="skill-slot selected" id="sword-slot"><span class="slot-key">LMB</span><span class="slot-icon">⚔</span><span class="slot-name">SWORD</span></button>
+        <button class="skill-slot fruit-locked" id="fruit-slot"><span class="slot-key">Q</span><span class="slot-icon">✦</span><span class="slot-name">???</span><i class="lock">⌑</i></button>
+        <button class="skill-slot" id="dash-slot"><span class="slot-key">SHIFT</span><span class="slot-icon">➤</span><span class="slot-name">DASH</span></button>
+        <div class="hotbar-note">A &nbsp; W &nbsp; S &nbsp; D <span>MOVE</span></div>
+      </div>
+    </section>
+    <div class="mobile-controls" aria-label="Touch controls">
+      <div class="dpad"><button data-dir="forward">▲</button><div><button data-dir="left">◀</button><button data-dir="back">▼</button><button data-dir="right">▶</button></div></div>
+      <div class="mobile-actions"><button id="mobile-attack">⚔<small>ATTACK</small></button><button id="mobile-fruit">✦<small>POWER</small></button><button id="mobile-dash">➤<small>DASH</small></button></div>
+    </div>
+    <div class="start-overlay" id="start-overlay"><div class="start-card"><div class="start-emblem">W<span>✦</span></div><p class="eyebrow">A NEW WORLD AWAITS</p><h1>THE SEA IS<br><em>CALLING.</em></h1><p class="start-copy">Set sail on your own adventure. Find your strength, master the blade, and awaken the power within.</p><button id="play-btn" class="play-button">BEGIN YOUR VOYAGE <span>→</span></button><small class="start-note">WASD to move &nbsp;·&nbsp; Mouse to look &nbsp;·&nbsp; Click to attack</small></div></div>
+    <div class="modal-backdrop" id="help-modal"><div class="modal panel"><button class="modal-close" id="close-help">×</button><p class="eyebrow">CAPTAIN'S HANDBOOK</p><h2>HOW TO PLAY</h2><div class="control-row"><kbd>W A S D</kbd><span>Move around the island</span></div><div class="control-row"><kbd>MOUSE</kbd><span>Look around</span></div><div class="control-row"><kbd>CLICK</kbd><span>Swing your sword</span></div><div class="control-row"><kbd>SHIFT</kbd><span>Dash (uses stamina)</span></div><div class="control-row"><kbd>Q</kbd><span>Use your Devil Fruit power</span></div><div class="control-row"><kbd>E</kbd><span>Talk to the island guide</span></div><p class="modal-note">Defeat pirates to earn experience and bounty. Level up to grow stronger and unlock your fruit power.</p><button class="play-button modal-play" id="close-help-bottom">GOT IT <span>→</span></button></div></div>
+    <div class="modal-backdrop" id="level-modal"><div class="modal level-modal panel"><div class="level-burst">↑</div><p class="eyebrow">YOUR LEGEND GROWS</p><h2>LEVEL UP</h2><p>You feel stronger. Your journey has only just begun.</p><div class="stat-upgrades"><div>❤ <b>+20</b><small>MAX HEALTH</small></div><div>⚔ <b>+5</b><small>ATTACK POWER</small></div><div>⚡ <b>+10</b><small>MAX STAMINA</small></div></div><button class="play-button" id="level-continue">KEEP GOING <span>→</span></button></div></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
